@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: #f2f2f2;
+            font-family: Arial;
+        }
+
+        .Calculator {
+           background: lightpink;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .screen {
+            width: 260px;
+            margin-bottom: 10px;
+            text-align: right;
+        
+        }
+
+        .previous {
+            font-size: 16px;
+        
+            min-height: 20px;
+        }
+
+        .current {
+            font-size: 30px;
+            min-height: 40px;
+        }
+
+        .Buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 60px);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 60px;
+            height: 60px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            background: white;
+            transition: background 0.3s;
+            color:black;
+            
+        }
+
+       
+    
+  
+    </style>
+</head>
+<body>
+
+<div class="Calculator">
+    <div class="screen">
+        <div class="previous" id="previous-operand"></div>
+        <div class="current" id="current-operand">0</div>
+    </div>
+
+    <div class="Buttons">
+        <button class="function" onclick="clearDisplay()">AC</button>
+        <button class="function" onclick="DeleteLast()">DEL</button>
+        <button class="function" onclick="chooseOperator('%')">%</button>
+        <button class="operator" onclick="chooseOperator('/')">/</button>
+    </div>
+
+    <div class="Buttons">
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="operator" onclick="chooseOperator('*')">*</button>
+    </div>
+
+    <div class="Buttons">
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="operator" onclick="chooseOperator('-')">-</button>
+    </div>
+
+    <div class="Buttons">
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="operator" onclick="chooseOperator('+')">+</button>
+    </div>
+
+    <div class="Buttons">
+        <button class="zero" onclick="appendNumber('0')">0</button>
+        <button onclick="appendNumber('.')">.</button>
+        <button class="equals" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+let display = document.getElementById("current-operand");
+
+function appendNumber(number) {
+    if (display.innerText === "0") {
+        display.innerText = number;
+    } else {
+        display.innerText += number;
+    }
+}
+
+function chooseOperator(operator) {
+    let lastChar = display.innerText.slice(-1);
+
+    
+    if ("+-*/%".includes(lastChar)) {
+        display.innerText = display.innerText.slice(0, -1) + operator;
+    } else {
+        display.innerText += operator;
+    }
+}
+
+function calculate() {
+    try {
+        display.innerText = eval(display.innerText || "0");
+    } catch (e) {
+        display.innerText = "Error";
+    }
+}
+
+function clearDisplay() {
+    display.innerText = "0";
+}
+
+function DeleteLast() {
+    display.innerText = display.innerText.slice(0, -1);
+
+    if (display.innerText === "") {
+        display.innerText = "0";
+    }
+}
+</script>
+
+</body>
+</html>
